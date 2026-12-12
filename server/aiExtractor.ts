@@ -4,20 +4,20 @@ import {
   splitPdfChunkIntoSinglePages,
   type PdfChunk,
   type TextChunk,
-} from './docParser';
+} from './docParser.ts';
 import {
   extractLeadingQuestionNumber,
   parseQuestionsDeterministically,
   type DiscoveredAnswerEntry,
-} from './extractionAudit';
+} from './extractionAudit.ts';
 import {
   assertFreeTierModelOnly,
   buildBudgetStatusSnapshot,
   canConsumeAiCall,
   FREE_TIER_MODEL,
   isQuotaOrRateError,
-} from './aiBudget';
-import { getAiBudgetPersistedState, saveAiBudgetPersistedState } from './store';
+} from './aiBudget.ts';
+import { getAiBudgetPersistedState, saveAiBudgetPersistedState } from './store.ts';
 import type { AiBudgetStatus } from '../src/types/index';
 
 const recentAiCallTimestamps: number[] = [];
