@@ -10,13 +10,13 @@ import type {
   Subject,
   Topic,
 } from '../src/types/index';
-import { createInitialSeedData } from './seedData';
+import { createInitialSeedData } from './seedData.ts';
 import type { AdminAuthRecord } from './auth';
 import {
   createDefaultAiBudgetState,
   normalizeBudgetForToday,
   type AiBudgetPersistedState,
-} from './aiBudget';
+} from './aiBudget.ts';
 
 export interface LocalDbSchema {
   adminAuth: AdminAuthRecord;
