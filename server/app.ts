@@ -19,7 +19,7 @@ import {
   proposeAnswersForFlaggedDraftsWithGemini,
   recordCachedExplanationHit,
   recordZeroCostLocalOperation,
-} from './aiExtractor';
+} from './aiExtractor.ts';
 import {
   hashPassword,
   isValidEmailFormat,
@@ -29,12 +29,12 @@ import {
   verifyAdminToken,
   verifyPassword,
   verifyTimingSafeEqual,
-} from './auth';
+} from './auth.ts';
 import {
   computeContentHash,
   parseStudyDocumentBuffer,
   splitPdfBufferIntoChunks,
-} from './docParser';
+} from './docParser.ts';
 import {
   auditExtractionBatch,
   buildAlgorithmicBaselineExplanation,
@@ -42,7 +42,7 @@ import {
   deduplicateAndOrderDraftItems,
   parseQuestionsDeterministically,
   scanSourceQuestionInventory,
-} from './extractionAudit';
+} from './extractionAudit.ts';
 import {
   deleteDocumentById,
   deleteMusicTrackById,
@@ -72,7 +72,7 @@ import {
   upsertSubject,
   upsertTopic,
   verifySupabaseAdminLogin,
-} from './store';
+} from './store.ts';
 
 const ALLOWED_DOC_EXTS = new Set([
   '.pdf',
