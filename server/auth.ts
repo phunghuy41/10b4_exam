@@ -2,8 +2,11 @@ import crypto from 'node:crypto';
 import type { Request, Response, NextFunction } from 'express';
 
 // Khóa ký session token: ưu tiên SESSION_SECRET từ môi trường, nếu không có dùng secret ngẫu nhiên trong bộ nhớ
-const SESSION_SECRET =
-  process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
+const SESSION_SECRET = process.env.SESSION_SECRET?.trim();
+
+if (!SESSION_SECRET) {
+  throw new Error('SESSION_SECRET is not configured');
+}
 
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 giờ
 
