@@ -706,14 +706,44 @@ export function sortQuestionsCanonical(items: Question[]): Question[] {
     .map((entry) => entry.q);
 }
 
+
 export async function listQuestions(includeUnpublished: boolean): Promise<Question[]> {
   const sb = await getActiveSupabaseClient();
+
   if (sb) {
-    let query = sb.from('questions').select('*').order('created_at', { ascending: true });
-    if (!includeUnpublished) query = query.eq('published', true);
-    const { data, error } = await query;
-    if (error) throw new Error(error.message);
-    const mapped: Question[] = (data || []).map((r) => ({
+    const PAGE_SIZE = 500;
+    const allRows: any[] = [];
+    let from = 0;
+
+    while (true) {
+      let query = sb
+        .from('questions')
+        .select('*')
+        .order('created_at', { ascending: true })
+        .order('id', { ascending: true })
+        .range(from, from + PAGE_SIZE - 1);
+
+      if (!includeUnpublished) {
+        query = query.eq('published', true);
+      }
+
+      const { data, error } = await query;
+
+      if (error) {
+        throw new Error(`Lỗi lấy danh sách câu hỏi tại vị trí ${from}: ${error.message}`);
+      }
+
+      const rows = data || [];
+      allRows.push(...rows);
+
+      if (rows.length < PAGE_SIZE) {
+        break;
+      }
+
+      from += PAGE_SIZE;
+    }
+
+    const mapped: Question[] = allRows.map((r) => ({
       id: r.id,
       subjectId: r.subject_id,
       topicId: r.topic_id ?? undefined,
@@ -749,11 +779,16 @@ export async function listQuestions(includeUnpublished: boolean): Promise<Questi
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     }));
+
     return sortQuestionsCanonical(mapped);
   }
+
   const qs = readLocalDb().questions;
-  return sortQuestionsCanonical(includeUnpublished ? qs : qs.filter((q) => q.published));
+  return sortQuestionsCanonical(
+    includeUnpublished ? qs : qs.filter((q) => q.published)
+  );
 }
+
 
 export async function upsertQuestionsBulk(items: Question[]): Promise<Question[]> {
   if (items.length === 0) return [];
