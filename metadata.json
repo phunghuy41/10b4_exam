@@ -1,6 +1,0 @@
-{
-  "name": "10B4 Hòn Gai – Ôn tập trực tuyến",
-  "description": "Nền tảng học tập thông minh, trích xuất đề cương AI và luyện thi trực tuyến dành riêng cho học sinh lớp 10B4 – Trường THPT Hòn Gai.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
